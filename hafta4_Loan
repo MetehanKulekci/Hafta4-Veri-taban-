@@ -1,0 +1,46 @@
+create database loan;
+go
+use loan;
+go
+create table Customer(
+Customer_Number int,
+Customer_Name nvarchar,
+Address nvarchar)
+
+create table Collector(
+CollectorID int,
+CollectorName nvarchar)
+
+create table Payment_Type(
+Payment_Type_Code int,
+Payment_Type_Descriptoion nvarchar)
+
+create table Payment(
+PaymentID int,
+Date_Of_Payment date)
+
+create table Loan_Contract(
+Contract_ID int,
+Date_Contract_Starts date,
+Date_Contract_Ends date,
+Interest_Rate nchar,
+Loan_Amount nchar,
+Loan_Payment_Amount_Due nchar,
+Loan_payment_Frequency nchar,
+Loan_Payment_Due_Date date)
+
+
+use loan;
+go
+alter table Payment
+add remarks varchar(10); 
+
+use loan;
+go
+alter table Payment
+alter column remarks int;
+
+use loan;
+go
+alter table Payment
+alter column PaymentID int primary key;
